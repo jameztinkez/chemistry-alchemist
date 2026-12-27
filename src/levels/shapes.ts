@@ -1,0 +1,128 @@
+import { branch, type Build } from './types';
+
+export default branch<Build>('shapes', 'build', 'water', [
+  {
+    id: 'ammonia', title: 'Ammonia', stars: 1,
+    mission: 'Build ammonia, {NH3}. It’s where most fertiliser starts.',
+    tray: ['H', 'N', 'O'], targets: ['N'], names: ['ammonia'],
+    hints: ['Nitrogen makes 3 bonds.', 'Put a nitrogen down and a hydrogen on each of its three rings.'],
+    why: 'Three bonds and one lone pair make a low pyramid with angles of 107°. That lone pair is what lets ammonia act as a base: it can grab an extra {H^+}.',
+    quiz: {
+      ask: 'What would {NH3} look like without its lone pair?',
+      right: { text: 'A flat triangle', why: 'With only three things to keep apart, they’d spread out flat at 120°.' },
+      wrong: [{ text: 'The same pyramid', why: 'It’s the lone pair on top that pushes the three bonds down into a pyramid.' }, { text: 'A straight line', why: 'Three bonds can’t all fit on one line.' }],
+    },
+  },
+  {
+    id: 'methane', title: 'Marsh gas', stars: 1,
+    mission: 'Build methane, {CH4}: the gas in a cooker, and in bubbles from a swamp.',
+    tray: ['H', 'C', 'N', 'O'], targets: ['C'], names: ['methane'],
+    hints: ['Carbon makes 4 bonds.', 'One carbon, with a hydrogen on every ring. Then turn it round and look.'],
+    why: 'Four bonds get furthest apart by pointing to the corners of a tetrahedron, 109.5° from each other. On paper it looks like a cross with 90° corners, but it isn’t flat.',
+    quiz: {
+      ask: 'Why isn’t methane a flat cross?',
+      right: { text: 'The bonds can get further apart in 3D', why: 'A flat cross has 90° between bonds. A tetrahedron has 109.5°.' },
+      wrong: [{ text: 'Carbon has a lone pair', why: 'It has none. All four outer electrons are in bonds.' }, { text: 'It is a flat cross', why: 'That’s only how it’s drawn on paper. Turn the model to see.' }],
+    },
+  },
+  {
+    id: 'nitrogen', title: 'Most of the air', stars: 2,
+    mission: 'Build nitrogen gas, {N2}. It makes up 78% of the air.',
+    tray: ['H', 'N', 'O'], targets: ['N#N'], names: ['nitrogen'],
+    hints: ['Each nitrogen needs 3 bonds, and there are only two atoms.', 'Join two nitrogens, then tap the bond until it’s triple.'],
+    why: 'A triple bond is three shared pairs. It’s one of the strongest bonds there is, so nitrogen hardly reacts with anything. Lightning can break it, and so can some bacteria.',
+    quiz: {
+      ask: 'Why does nitrogen gas react so little?',
+      right: { text: 'Its triple bond takes a lot of energy to break', why: 'About 945 kJ for every mole, nearly twice as much as the double bond in oxygen.' },
+      wrong: [{ text: 'Nitrogen has no electrons to share', why: 'It shares six of them in that triple bond.' }, { text: 'It’s too light to react', why: 'Hydrogen is far lighter and it burns.' }],
+    },
+  },
+  {
+    id: 'peroxide', title: 'Bleach', stars: 2,
+    mission: 'Build hydrogen peroxide, {H2O2}. Every atom has only single bonds.',
+    tray: ['H', 'O'], targets: ['OO'], names: ['hydrogen peroxide'],
+    hints: ['Oxygen can bond to oxygen.', 'The order is H, O, O, H.'],
+    why: 'The bond between the two oxygens is weak and breaks easily. That’s why peroxide bleaches hair, kills germs and slowly turns into water and oxygen.',
+    quiz: {
+      ask: 'What does hydrogen peroxide turn into when it breaks down?',
+      right: { text: 'Water and oxygen', why: '2{H2O2} → 2{H2O} + {O2}. Those are the bubbles you see on a cut.' },
+      wrong: [{ text: 'Hydrogen and oxygen', why: 'The O–H bonds are strong and stay put. It’s the O–O bond that breaks.' }, { text: 'Carbon dioxide', why: 'There’s no carbon in it.' }],
+    },
+  },
+  {
+    id: 'ammonium', title: 'One more hydrogen', stars: 3,
+    mission: 'Ammonia has picked up an {H^+}. Build the ammonium ion, {NH4^+}.',
+    tray: ['H', 'N', 'O'], targets: ['[NH4+]'], names: ['ammonium ion'], charges: true,
+    near: [['N', 'That’s ammonia. It still needs one more hydrogen, and a charge.']],
+    hints: ['Nitrogen only makes 4 bonds when it has a + charge.', 'Press Charge, then tap the nitrogen until it says +.', 'Then give it four hydrogens.'],
+    why: 'Nitrogen’s lone pair made the fourth bond, so there’s no lone pair left. The ion is a perfect tetrahedron, the same shape as methane.',
+    quiz: {
+      ask: 'What happened to the angle between the bonds when {NH3} became {NH4^+}?',
+      right: { text: 'It opened from 107° to 109.5°', why: 'A bond takes up less room than a lone pair, so the others can relax.' },
+      wrong: [{ text: 'It closed to 104.5°', why: 'That’s water, which has two lone pairs. Ammonium has none.' }, { text: 'It went to 90°', why: 'Four bonds in 3D get further apart than that.' }],
+    },
+  },
+  {
+    id: 'sf6', title: 'Heavy gas', stars: 3,
+    mission: 'Build sulfur hexafluoride, {SF6}: a gas so heavy that it makes your voice deep.',
+    tray: ['H', 'O', 'F', 'S'], targets: ['FS(F)(F)(F)(F)F'], names: ['sulfur hexafluoride'],
+    near: [['FSF', 'That’s {SF2}. Sulfur looks full, but it can take more: tap the sulfur itself.'], ['FS(F)(F)F', 'That’s {SF4}. Keep going!']],
+    hints: ['Sulfur usually makes 2 bonds, but it can also make 4 or 6.', 'With F picked, tap the sulfur itself to add more, even after its rings run out.', 'One sulfur in the middle, six fluorines round it.'],
+    why: 'Six bonds point to the corners of an octahedron, all at 90°. From the third row down, atoms are big enough to fit more than four neighbours.',
+    quiz: {
+      ask: 'Oxygen is in the same group as sulfur. Why is there no {OF6}?',
+      right: { text: 'Oxygen is too small to fit six neighbours', why: 'Second-row atoms never hold more than four pairs of electrons around them.' },
+      wrong: [{ text: 'Oxygen has too few outer electrons', why: 'It has six, the same as sulfur.' }, { text: 'Oxygen doesn’t bond to fluorine', why: 'It does: {OF2} is real.' }],
+    },
+  },
+  {
+    id: 'sulfuric', title: 'Oil of vitriol', stars: 3,
+    mission: 'Build sulfuric acid, {H2SO4}. Alchemists made it by heating green crystals.',
+    tray: ['H', 'O', 'S', 'N'], targets: ['OS(=O)(=O)O'], names: ['sulfuric acid'],
+    hints: ['Sulfur goes in the middle and makes 6 bonds here.', 'All four oxygens join to the sulfur. Neither hydrogen does.', 'Two oxygens have a double bond to sulfur. The other two have a single bond, and a hydrogen each.'],
+    why: 'In most common acids, the hydrogens that come off as {H^+} sit on oxygen. Four oxygens round the sulfur make a tetrahedron.',
+    quiz: {
+      ask: 'Which hydrogens can come off as {H^+}?',
+      right: { text: 'The ones on oxygen', why: 'Oxygen pulls the shared electrons its way, so {H^+} can leave without them.' },
+      wrong: [{ text: 'The ones on sulfur', why: 'There aren’t any. Both hydrogens are on oxygens.' }, { text: 'None of them', why: 'Then it wouldn’t be an acid.' }],
+    },
+  },
+  {
+    id: 'ozone', title: 'The shield in the sky', stars: 4,
+    mission: 'Build ozone, {O3}, in a chain and not a ring. Two of its atoms carry a charge.',
+    tray: ['H', 'O', 'N'], targets: ['O=[O+][O-]'], names: ['ozone'], charges: true,
+    near: [['O1OO1', 'That ring would fit the bonds, but real ozone is an open chain.']],
+    hints: ['The middle oxygen makes 3 bonds, so it needs a + charge.', 'One end has a double bond. The other has a single bond and a − charge.', 'O=O⁺–O⁻'],
+    why: 'The double bond isn’t really on one side. It’s shared over both, so the two bonds are the same length. Drawing it either way round shows the same molecule.',
+    quiz: {
+      ask: 'Both bonds in ozone measure the same. What does that tell you?',
+      right: { text: 'The electrons are spread over both bonds', why: 'Each is about one and a half bonds. This is called resonance.' },
+      wrong: [{ text: 'The double bond flips from side to side', why: 'A popular idea, but there’s no flipping. It’s one steady blend.' }, { text: 'Both are single bonds', why: 'They’re shorter and stronger than single O–O bonds.' }],
+    },
+  },
+  {
+    id: 'carbonate', title: 'Chalk’s ion', stars: 4,
+    mission: 'Build the carbonate ion, {CO3^2-}: the part of chalk that fizzes in acid.',
+    tray: ['H', 'C', 'O'], targets: ['[O-]C(=O)[O-]'], names: ['carbonate ion'], charges: true,
+    hints: ['Carbon goes in the middle, joined to all three oxygens.', 'An oxygen with a − charge makes just one bond.', 'One oxygen has a double bond. The other two have single bonds and a − each.'],
+    why: 'No lone pairs on carbon and three neighbours, so it’s flat, at 120°. As in ozone, the double bond is shared, so all three sides match.',
+    quiz: {
+      ask: 'Acid fizzes on chalk. Which gas is it?',
+      right: { text: 'Carbon dioxide', why: '{CO3^2-} + 2{H^+} → {H2O} + {CO2}. The carbon was in the carbonate all along.' },
+      wrong: [{ text: 'Hydrogen', why: 'That’s what acids give with many metals. Carbonates give carbon dioxide.' }, { text: 'Oxygen', why: 'The oxygens leave in water and carbon dioxide, not on their own.' }],
+    },
+  },
+  {
+    id: 'xef4', title: 'The gas that wouldn’t', stars: 5,
+    mission: 'Noble gases were said never to react. Build xenon tetrafluoride, {XeF4}, and prove it wrong.',
+    tray: ['O', 'F', 'S', 'Xe'], targets: ['F[Xe](F)(F)F'], names: ['xenon tetrafluoride'],
+    near: [['F[Xe]F', 'That’s {XeF2}, which is real too. Tap the xenon to add two more.']],
+    hints: ['Xenon can make 2, 4 or 6 bonds.', 'Tap the xenon itself to go past two.'],
+    why: 'Six things surround the xenon: four bonds and two lone pairs. The pairs take opposite sides to get furthest apart, which leaves the four fluorines in a flat square.',
+    quiz: {
+      ask: '{CH4} and {XeF4} both have four bonds. Why is only one of them flat?',
+      right: { text: 'Xenon has two lone pairs, above and below', why: 'Carbon has none, so its four bonds have the whole space to themselves.' },
+      wrong: [{ text: 'Fluorine is bigger than hydrogen', why: '{CF4} is a tetrahedron too, so size isn’t it.' }, { text: 'Xenon is a gas', why: 'So is methane.' }],
+    },
+  },
+]);

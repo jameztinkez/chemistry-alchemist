@@ -1,0 +1,95 @@
+import { branch, type Build } from './types';
+
+export default branch<Build>('groups', 'build', 'propane', [
+  {
+    id: 'ethanol', title: 'Spirit of wine', stars: 2,
+    mission: 'Build ethanol, {C2H5OH}: a chain of two carbons with an –OH on the end.',
+    tray: ['H', 'C', 'N', 'O'], targets: ['CCO'], names: ['ethanol'], fill: true,
+    near: [['COC', 'Right atoms, but that oxygen is in the middle. It should be on the end, holding a hydrogen.'], ['CC', 'That’s ethane. It still needs its oxygen.']],
+    hints: ['Two carbons, then an oxygen on the end.', 'Fill the rest with hydrogen. The oxygen gets one too.'],
+    why: 'The –OH is a functional group: the part that does the chemistry. Any chain with –OH on it is an alcohol. The –OH sticks to water, so ethanol mixes with it.',
+    quiz: {
+      ask: 'Ethanol mixes with water but ethane doesn’t. Why?',
+      right: { text: 'Its –OH makes hydrogen bonds with water', why: 'The hydrogen on one oxygen is drawn to the lone pair on another.' },
+      wrong: [{ text: 'Ethanol has more carbon', why: 'They both have two.' }, { text: 'Ethanol gives off {OH^-} in water', why: 'It doesn’t. That –OH is held on by a shared pair, unlike the one in sodium hydroxide.' }],
+    },
+  },
+  {
+    id: 'ether', title: 'Not an alcohol', stars: 2,
+    mission: 'Build the other {C2H6O}: the one that isn’t an alcohol.',
+    tray: ['H', 'C', 'O'], targets: ['COC'], names: ['methoxymethane'], fill: true,
+    near: [['CCO', 'That’s ethanol, which is an alcohol. Where else could the oxygen go?']],
+    hints: ['No hydrogen on the oxygen this time.', 'Put the oxygen between the two carbons.'],
+    why: 'An oxygen between two carbons is an ether. With no –OH to hold its molecules together, it boils at −24 °C, while ethanol boils at 78 °C. Same atoms, 102 degrees apart.',
+    quiz: {
+      ask: 'Why does ethanol boil so much higher?',
+      right: { text: 'Its molecules hydrogen bond to each other', why: 'Boiling means pulling molecules apart, and –OH groups hold on.' },
+      wrong: [{ text: 'It’s heavier', why: 'Both are {C2H6O}, so they weigh the same.' }, { text: 'Its C–C bond has to break', why: 'Boiling never breaks the bonds inside a molecule. It only separates molecules.' }],
+    },
+  },
+  {
+    id: 'propanone', title: 'Nail varnish remover', stars: 2,
+    mission: 'Build propanone, {CH3COCH3}, also called acetone: three carbons with a C=O in the middle.',
+    tray: ['H', 'C', 'N', 'O'], targets: ['CC(=O)C'], names: ['propanone'], fill: true,
+    near: [['CCC=O', 'That’s propanal, an aldehyde: its C=O is on the end. Move it to the middle.'], ['CC(O)C', 'That’s an alcohol. The oxygen needs a double bond.']],
+    hints: ['Make a chain of three carbons and put the oxygen on the middle one.', 'Make the C–O bond double before you fill with hydrogen.'],
+    why: 'A C=O with carbon on both sides is a ketone. On the end of a chain, with a hydrogen, it would be an aldehyde. Many smells and flavours are one or the other.',
+    quiz: {
+      ask: 'What shape is it round the C=O carbon?',
+      right: { text: 'Flat, about 120°', why: 'Three neighbours and no lone pairs.' },
+      wrong: [{ text: 'A tetrahedron, 109.5°', why: 'That needs four neighbours. A double bond counts as one direction.' }, { text: 'Straight, 180°', why: 'That needs just two neighbours, as in carbon dioxide.' }],
+    },
+  },
+  {
+    id: 'ethanoic', title: 'Vinegar', stars: 3,
+    mission: 'Build ethanoic acid, {CH3COOH}: the sharp taste in vinegar.',
+    tray: ['H', 'C', 'N', 'O'], targets: ['CC(=O)O'], names: ['ethanoic acid'], fill: true,
+    near: [['COC=O', 'That’s methyl methanoate, an ester with the same formula. Join the two carbons to each other.']],
+    hints: ['Join two carbons. Both oxygens go on the same carbon.', 'One oxygen has a double bond. The other has a single bond and a hydrogen.'],
+    why: 'C=O and –OH on the same carbon make a carboxylic acid. The {H^+} can leave because the charge left behind spreads over both oxygens. You’ll meet this acid again in the buffer levels.',
+    quiz: {
+      ask: 'Ethanoic acid has four hydrogens. Which one makes it an acid?',
+      right: { text: 'The one on oxygen', why: 'The three on carbon stay put, even in strong base.' },
+      wrong: [{ text: 'Any of the four', why: 'The ones on carbon hold on far too tightly.' }, { text: 'One of the three on carbon', why: 'Carbon and hydrogen share evenly, so {H^+} has no reason to leave.' }],
+    },
+  },
+  {
+    id: 'ester', title: 'Pear drops', stars: 3,
+    mission: 'Ethanoic acid and ethanol can join and lose a water. Build what’s left: ethyl ethanoate, {CH3COOC2H5}.',
+    tray: ['H', 'C', 'N', 'O'], targets: ['CC(=O)OCC'], names: ['ethyl ethanoate'], fill: true,
+    near: [['CCC(=O)OC', 'Very close! That’s methyl propanoate, the same ester group with the carbons shared out differently.'], ['CCCC(=O)O', 'Right formula, but that’s an acid. The single-bonded oxygen should have carbon on both sides.']],
+    hints: ['Start with ethanoic acid, but leave the hydrogen off its –OH.', 'Put two more carbons on that oxygen.', 'C–C(=O)–O–C–C'],
+    why: 'An –O– next to a C=O is an ester. Many have fruity smells: this one is like pear drops, and others are banana, pineapple and apple.',
+    quiz: {
+      ask: 'Making an ester from an acid and an alcohol also makes something else. What?',
+      right: { text: 'Water', why: 'An –OH from one and an H from the other. That makes it a condensation reaction.' },
+      wrong: [{ text: 'Hydrogen', why: 'An oxygen leaves too, so it goes as water.' }, { text: 'Nothing', why: 'Count the atoms: the ester is one {H2O} short of the two it came from.' }],
+    },
+  },
+  {
+    id: 'glycine', title: 'A brick of life', stars: 3,
+    mission: 'Build glycine, {NH2CH2COOH}: the simplest amino acid.',
+    tray: ['H', 'C', 'N', 'O'], targets: ['NCC(=O)O'], names: ['glycine'], fill: true,
+    near: [['CNC(=O)O', 'The nitrogen should be at one end and the acid at the other, with a carbon between them.'], ['CC(=O)NO', 'Right atoms, wrong order. Try N, C, C and then both oxygens.']],
+    hints: ['Three in a row: N–C–C.', 'The last carbon is an acid, just like the one in vinegar.'],
+    why: 'An amine at one end and an acid at the other. The acid end of one can join the amine end of the next, so amino acids link into chains: proteins. Your body uses 20 kinds.',
+    quiz: {
+      ask: 'What do nearly all amino acids in proteins have in common?',
+      right: { text: 'An amine and an acid on the same carbon', why: 'What changes from one to the next is the side group on that carbon.' },
+      wrong: [{ text: 'A benzene ring', why: 'Only a few have one.' }, { text: 'Sulfur', why: 'Only cysteine and methionine.' }],
+    },
+  },
+  {
+    id: 'lactic', title: 'Sour milk', stars: 4,
+    mission: 'Lactic acid is {C3H6O3}. It has three carbons in a row: a plain end, an alcohol in the middle and an acid at the other end.',
+    tray: ['H', 'C', 'N', 'O'], targets: ['CC(O)C(=O)O'], names: ['lactic acid'], fill: true,
+    near: [['OCCC(=O)O', 'Close: the alcohol belongs on the middle carbon, not the end.'], ['OCC(O)C=O', 'Right formula, but that’s glyceraldehyde, a sugar. It has no acid group.']],
+    hints: ['Make a chain of three carbons.', 'The middle one gets an –OH.', 'The last one gets a double-bonded oxygen and an –OH.'],
+    why: 'The middle carbon holds four different groups, so the molecule and its mirror image don’t match, like a pair of hands. It’s called chiral. This game counts both hands as the same.',
+    quiz: {
+      ask: 'What makes a carbon chiral?',
+      right: { text: 'Four different groups on it', why: 'Swap any two and you get the mirror image, which can’t be turned to match.' },
+      wrong: [{ text: 'A double bond', why: 'That leaves only three neighbours, so it’s flat and its mirror image matches.' }, { text: 'Being in the middle of the chain', why: 'The middle carbon of propane isn’t chiral: two of its groups are the same.' }],
+    },
+  },
+]);
