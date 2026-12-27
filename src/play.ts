@@ -325,7 +325,7 @@ export function flaskGame(l: Flask, host: Host): Game {
       i.nextElementSibling!.textContent = say;
       i.setAttribute('aria-valuetext', say);
     });
-    l.dials.filter((d) => d.names).forEach((d) => { v[d.id] = Number(host.work.querySelector<HTMLInputElement>(`[name="d-${d.id}"]:checked`)!.value); });
+    l.dials.filter((d) => d.names).forEach((d) => { v[d.id] = Number(host.work.querySelector<HTMLInputElement>(`[name="d-${d.id}"]:checked`)?.value ?? d.start); }); // none is picked if it starts at -1
     if (l.curve) seen = Math.max(seen, v[l.curve]);
     const ph = test(l, v, go).first, parts = l.parts(v, go, ph);
     scene.fill(l.full(v, go));

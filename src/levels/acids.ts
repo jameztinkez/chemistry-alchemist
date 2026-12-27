@@ -174,13 +174,13 @@ export default branch<Flask>('acids', 'flask', 'water', [
   {
     id: 'mystery', title: 'The unlabelled bottle', stars: 4, goes: [{ i: 3 }, { i: 1 }, { i: 2 }, { i: 4 }, { i: 0 }],
     mission: () => 'What’s in this bottle? The beaker holds 25 mL of an unknown weak acid at 0.1 mol/L. Add 0.1 mol/L sodium hydroxide, watch the curve and name the acid.',
-    dials: [{ id: 'v', label: 'Sodium hydroxide', unit: 'mL', at: range(0, 40, 0.5), start: 0 }, { id: 'who', label: 'It’s', unit: '', at: UNKNOWNS.map((_, i) => i), start: 0, names: UNKNOWNS.map((u) => `${u.name}, pKa ${u.pKa.toFixed(2)}`) }],
+    dials: [{ id: 'v', label: 'Sodium hydroxide', unit: 'mL', at: range(0, 40, 0.5), start: 0 }, { id: 'who', label: 'It’s', unit: '', at: UNKNOWNS.map((_, i) => i), start: -1, names: UNKNOWNS.map((u) => `${u.name}, pKa ${u.pKa.toFixed(2)}`) }],
     answer: (q) => ({ v: 12.5, who: q.i }), goal: () => NaN, tol: 0, meter: 'on', curve: 'v',
     mix: (v, q) => ({ litres: (25 + v.v) * m, plus: v.v * 0.1 * m, weak: [{ mol: 2.5 * m, pKa: [UNKNOWNS[q.i].pKa], q: 0 }] }), full: (v) => 0.3 + (v.v / 40) * 0.45,
     parts: (v, q, ph) => { const [a, b] = forms([UNKNOWNS[q.i].pKa], ph); return [{ label: 'HA', colour: ACID, n: Math.round(a * 20) }, { label: 'A^-', colour: BASE, n: Math.round(b * 20) }, { label: 'OH^-', colour: OHMINUS, n: Math.round(Math.max(0, v.v - 25) / 1.5) }]; },
     asks: {
       dial: 'who', right: (v, q) => v.who === q.i, yes: (q) => `It’s ${UNKNOWNS[q.i].name}.`,
-      no: (v) => `It isn’t ${UNKNOWNS[v.who].name}. Read the pH when exactly half the acid has been used up.`,
+      no: (v) => v.who < 0 ? 'Pick a name first. The curve will tell you which.' : `It isn’t ${UNKNOWNS[v.who].name}. Read the pH when exactly half the acid has been used up.`,
     },
     hints: ['The curve jumps when all the acid is used up. How many mL is that?', 'Halfway there, half of the acid has turned into its partner base.', 'Equal amounts means pH = pKa. So read the pH at 12.5 mL.'],
     why: 'The flat stretch is the buffer zone, where acid and partner base are both there. At its middle, pH = pKa. The steep jump is the equivalence point, and it’s above 7 because the partner base is left behind.',

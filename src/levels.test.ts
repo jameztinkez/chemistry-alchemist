@@ -105,7 +105,7 @@ describe.each(of<Flask>('flask').map((l) => [l.id, l] as const))('flask %s', (_,
     const got = pour(l, a, q);
     expect(got.ok, got.text).toBe(true);
     const start = Object.fromEntries(l.dials.map((d) => [d.id, d.start]));
-    if (!l.asks) expect(pour(l, start, q).ok).toBe(false);
+    expect(pour(l, start, q).ok).toBe(false);
     // Count how many settings of the first dial win: a level nobody can miss isn't a level.
     if (l.dials.length === 1) { const d = l.dials[0], wins = d.at.filter((x) => pour(l, { [d.id]: x }, q).ok).length; expect(wins / d.at.length).toBeLessThan(0.12); }
     for (const p of l.parts(a, q, got.first)) expect(p.n).toBeGreaterThanOrEqual(0);
