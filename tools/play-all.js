@@ -55,7 +55,8 @@
         for (const r of all(`[name="d-${l.asks.dial}"]`)) { if (hit()) break; r.click(); await press(); }
         if (!hit()) say('no name won');
       } else {
-      const q = l.goes.find((g) => $('#mission').textContent === Object.assign(document.createElement('p'), { innerHTML: l.mission(g).replace(/\{([^}]+)\}/g, (_, f) => f.replace('^', '').replace('-', '−')) }).textContent) ?? l.goes[0];
+      const q = l.goes.find((g) => $('#mission').textContent.replaceAll('\u00a0', ' ') === Object.assign(document.createElement('p'), { innerHTML: l.mission(g).replace(/\{([^}]+)\}/g, (_, f) => f.replace('^', '').replace('-', '−')) }).textContent);
+      if (!q) { say('no version of the question matches the one on screen'); continue; }
       const a = l.answer(q);
       for (const d of l.dials) {
         const i = d.at.findIndex((x) => Math.abs(x - a[d.id]) < 1e-9);
