@@ -28,7 +28,7 @@ export interface Game {
   verb: string;
   label: string;
 }
-interface Host { work: HTMLElement; over: HTMLElement; say(text: string, tone?: 'miss' | 'hit'): void; busy(on: boolean): void }
+interface Host { work: HTMLElement; over: HTMLElement; say(text: string, tone?: 'miss' | 'hit'): void; busy(on: boolean): void; /** False once the player has left this level. */ here(): boolean }
 
 const q = <T extends HTMLElement>(root: HTMLElement, s: string) => [...root.querySelectorAll<T>(s)];
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -348,15 +348,19 @@ export function flaskGame(l: Flask, host: Host): Game {
       host.busy(true);
       const land = () => new Promise<void>((ok) => scene.drip(1, '#4f8a3c', ok));
       await land();
+      if (!host.here()) return r;
       scene.parts(l.parts(v, go, r.first));
       read1(r.first);
       await wait(700);
+      if (!host.here()) return r;
       if (r.after !== null && Math.abs(r.first - goal) <= l.tol) {
         host.say(`pH ${r.first.toFixed(2)}. Now for the attack…`);
         await wait(700);
         await new Promise<void>((ok) => scene.drip(6, '#c8203a', ok));
+        if (!host.here()) return r;
         read1(r.after);
         await wait(900);
+        if (!host.here()) return r;
       }
       host.busy(false);
       return r;

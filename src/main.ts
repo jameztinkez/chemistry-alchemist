@@ -18,6 +18,7 @@ let stage: Stage;
 let level: Level | null = null;
 let game: Game | null = null;
 let hints = 0, metered = false, busy = false, solved = false;
+let visit = 0; // goes up each time the screen changes, so a slow test can tell the player has left
 
 const say = (text: string, tone: 'miss' | 'hit' | '' = '') => { noteBox.className = `note ${tone}`; noteBox.innerHTML = `<p>${prose(text)}</p>`; };
 const score = () => ($('score').textContent = String(total()));
@@ -26,6 +27,7 @@ const score = () => ($('score').textContent = String(total()));
 
 function showMap() {
   const from = level?.id;
+  visit++;
   app.dataset.screen = 'map';
   stage.active = false;
   level = null; game = null;
@@ -39,7 +41,8 @@ function show(title: string) {
   $('title').innerHTML = title;
   hints = 0; metered = false; busy = false; solved = false;
   score();
-  const host = { work, over, say, busy: (on: boolean) => { busy = on; drawActions(); } };
+  const now = ++visit;
+  const host = { work, over, say, here: () => visit === now, busy: (on: boolean) => { busy = on; drawActions(); } };
   if (!level) game = buildGame(null, host);
   else if (level.kind === 'build') game = buildGame(level, host);
   else if (level.kind === 'salt') game = saltGame(level, host);
